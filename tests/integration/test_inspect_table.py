@@ -102,6 +102,9 @@ def _inspect_files_asserts(df: pa.Table, spark_df: DataFrame) -> None:
         "equality_ids",
         "sort_order_id",
         "first_row_id",
+        "referenced_data_file",
+        "content_offset",
+        "content_size_in_bytes",
         "readable_metrics",
     ]
 
@@ -947,6 +950,9 @@ def test_inspect_files_no_snapshot(spark: SparkSession, session_catalog: Catalog
             "equality_ids",
             "sort_order_id",
             "first_row_id",
+            "referenced_data_file",
+            "content_offset",
+            "content_size_in_bytes",
             "readable_metrics",
         ]
 

@@ -210,6 +210,7 @@ class InspectTable:
                             pa.field("content", pa.int8(), nullable=False),
                             pa.field("file_path", pa.string(), nullable=False),
                             pa.field("file_format", pa.string(), nullable=False),
+                            pa.field("spec_id", pa.int32(), nullable=True),
                             pa.field("partition", pa_record_struct, nullable=False),
                             pa.field("record_count", pa.int64(), nullable=False),
                             pa.field("file_size_in_bytes", pa.int64(), nullable=False),
@@ -223,6 +224,10 @@ class InspectTable:
                             pa.field("split_offsets", pa.list_(pa.int64()), nullable=True),
                             pa.field("equality_ids", pa.list_(pa.int32()), nullable=True),
                             pa.field("sort_order_id", pa.int32(), nullable=True),
+                            pa.field("first_row_id", pa.int64(), nullable=True),
+                            pa.field("referenced_data_file", pa.string(), nullable=True),
+                            pa.field("content_offset", pa.int64(), nullable=True),
+                            pa.field("content_size_in_bytes", pa.int64(), nullable=True),
                         ]
                     ),
                     nullable=False,
@@ -285,6 +290,10 @@ class InspectTable:
                             "equality_ids": entry.data_file.equality_ids,
                             "sort_order_id": entry.data_file.sort_order_id,
                             "spec_id": entry.data_file.spec_id,
+                            "first_row_id": entry.data_file.first_row_id,
+                            "referenced_data_file": entry.data_file.referenced_data_file,
+                            "content_offset": entry.data_file.content_offset,
+                            "content_size_in_bytes": entry.data_file.content_size_in_bytes,
                         },
                         "readable_metrics": readable_metrics,
                     }
@@ -802,6 +811,9 @@ class InspectTable:
                     "equality_ids": data_file.equality_ids,
                     "sort_order_id": data_file.sort_order_id,
                     "first_row_id": data_file.first_row_id,
+                    "referenced_data_file": data_file.referenced_data_file,
+                    "content_offset": data_file.content_offset,
+                    "content_size_in_bytes": data_file.content_size_in_bytes,
                     "readable_metrics": readable_metrics,
                 }
             )
@@ -822,7 +834,9 @@ class InspectTable:
                 ``file_size_in_bytes``, ``column_sizes``, ``value_counts``,
                 ``null_value_counts``, ``nan_value_counts``, ``lower_bounds``,
                 ``upper_bounds``, ``key_metadata``, ``split_offsets``,
-                ``equality_ids``, ``sort_order_id``, ``first_row_id``, and ``readable_metrics``.
+                ``equality_ids``, ``sort_order_id``, ``first_row_id``,
+                ``referenced_data_file``, ``content_offset``,
+                ``content_size_in_bytes``, and ``readable_metrics``.
         """
         import pyarrow as pa
 
@@ -872,6 +886,9 @@ class InspectTable:
                 pa.field("equality_ids", pa.list_(pa.int32()), nullable=True),
                 pa.field("sort_order_id", pa.int32(), nullable=True),
                 pa.field("first_row_id", pa.int64(), nullable=True),
+                pa.field("referenced_data_file", pa.string(), nullable=True),
+                pa.field("content_offset", pa.int64(), nullable=True),
+                pa.field("content_size_in_bytes", pa.int64(), nullable=True),
                 pa.field("readable_metrics", pa.struct(readable_metrics_struct), nullable=True),
             ]
         )

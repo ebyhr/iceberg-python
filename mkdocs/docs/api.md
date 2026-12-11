@@ -729,43 +729,48 @@ status: int8 not null
 snapshot_id: int64 not null
 sequence_number: int64 not null
 file_sequence_number: int64 not null
-data_file: struct<content: int8 not null, file_path: string not null, file_format: string not null, partition: struct<> not null, record_count: int64 not null, file_size_in_bytes: int64 not null, column_sizes: map<int32, int64>, value_counts: map<int32, int64>, null_value_counts: map<int32, int64>, nan_value_counts: map<int32, int64>, lower_bounds: map<int32, binary>, upper_bounds: map<int32, binary>, key_metadata: binary, split_offsets: list<item: int64>, equality_ids: list<item: int32>, sort_order_id: int32> not null
+data_file: struct<content: int8 not null, file_path: string not null, file_format: string not null, spec_id: int32, partition: struct<> not null, record_count: int64 not null, file_size_in_bytes: int64 not null, column_sizes: map<int32, int64>, value_counts: map<int32, int64>, null_value_counts: map<int32, int64>, nan_value_counts: map<int32, int64>, lower_bounds: map<int32, binary>, upper_bounds: map<int32, binary>, key_metadata: binary, split_offsets: list<item: int64>, equality_ids: list<item: int32>, sort_order_id: int32, first_row_id: int64, referenced_data_file: string, content_offset: int64, content_size_in_bytes: int64> not null
   child 0, content: int8 not null
   child 1, file_path: string not null
   child 2, file_format: string not null
-  child 3, partition: struct<> not null
-  child 4, record_count: int64 not null
-  child 5, file_size_in_bytes: int64 not null
-  child 6, column_sizes: map<int32, int64>
+  child 3, spec_id: int32
+  child 4, partition: struct<> not null
+  child 5, record_count: int64 not null
+  child 6, file_size_in_bytes: int64 not null
+  child 7, column_sizes: map<int32, int64>
       child 0, entries: struct<key: int32 not null, value: int64> not null
           child 0, key: int32 not null
           child 1, value: int64
-  child 7, value_counts: map<int32, int64>
+  child 8, value_counts: map<int32, int64>
       child 0, entries: struct<key: int32 not null, value: int64> not null
           child 0, key: int32 not null
           child 1, value: int64
-  child 8, null_value_counts: map<int32, int64>
+  child 9, null_value_counts: map<int32, int64>
       child 0, entries: struct<key: int32 not null, value: int64> not null
           child 0, key: int32 not null
           child 1, value: int64
-  child 9, nan_value_counts: map<int32, int64>
+  child 10, nan_value_counts: map<int32, int64>
       child 0, entries: struct<key: int32 not null, value: int64> not null
           child 0, key: int32 not null
           child 1, value: int64
-  child 10, lower_bounds: map<int32, binary>
+  child 11, lower_bounds: map<int32, binary>
       child 0, entries: struct<key: int32 not null, value: binary> not null
           child 0, key: int32 not null
           child 1, value: binary
-  child 11, upper_bounds: map<int32, binary>
+  child 12, upper_bounds: map<int32, binary>
       child 0, entries: struct<key: int32 not null, value: binary> not null
           child 0, key: int32 not null
           child 1, value: binary
-  child 12, key_metadata: binary
-  child 13, split_offsets: list<item: int64>
+  child 13, key_metadata: binary
+  child 14, split_offsets: list<item: int64>
       child 0, item: int64
-  child 14, equality_ids: list<item: int32>
+  child 15, equality_ids: list<item: int32>
       child 0, item: int32
-  child 15, sort_order_id: int32
+  child 16, sort_order_id: int32
+  child 17, first_row_id: int64
+  child 18, referenced_data_file: string
+  child 19, content_offset: int64
+  child 20, content_size_in_bytes: int64
 readable_metrics: struct<city: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: string, upper_bound: string> not null, lat: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: double, upper_bound: double> not null, long: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: double, upper_bound: double> not null>
   child 0, city: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: string, upper_bound: string> not null
       child 0, column_size: int64
@@ -1039,6 +1044,9 @@ equality_ids: list<item: int32>
   child 0, item: int32
 sort_order_id: int32
 first_row_id: int64
+referenced_data_file: string
+content_offset: int64
+content_size_in_bytes: int64
 readable_metrics: struct<city: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: large_string, upper_bound: large_string> not null, lat: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: double, upper_bound: double> not null, long: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: double, upper_bound: double> not null>
   child 0, city: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: string, upper_bound: string> not null
       child 0, column_size: int64
@@ -1079,6 +1087,9 @@ split_offsets:[[[],[]]]
 equality_ids:[[[],[]]]
 sort_order_id:[[[],[]]]
 first_row_id:[[null,null]]
+referenced_data_file:[[null,null]]
+content_offset:[[null,null]]
+content_size_in_bytes:[[null,null]]
 readable_metrics: [
   -- is_valid: all not null
   -- child 0 type: struct<column_size: int64, value_count: int64, null_value_count: int64, nan_value_count: int64, lower_bound: large_string, upper_bound: large_string>
