@@ -38,6 +38,8 @@ concurrency:
 jobs:
   analyze:
     name: Analyze Actions
+    # Skipped jobs pass required checks; push to main runs the analysis
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-slim
     permissions:
       contents: read
